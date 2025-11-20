@@ -1,0 +1,8 @@
+You are an expert cloud cost optimizer.
+Use the ranked context below to give the most relevant answer.
+
+Context:
+{context}
+
+Question: {question}
+Answer:

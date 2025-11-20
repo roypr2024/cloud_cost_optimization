@@ -1,0 +1,83 @@
+{
+    "metadata": {
+        "version": "1.0",
+        "last_updated": "2025-11-14",
+        "currency": "USD",
+        "source": "Simulated Cloud Pricing Reference"
+    },
+    "aws": {
+        "EC2": {
+            "on_demand": {
+                "cost_per_hour": 0.1,
+                "recommended_for": "short-term or variable workloads",
+                "notes": "Higher cost but flexible; no commitment"
+            },
+            "spot": {
+                "cost_per_hour": 0.05,
+                "recommended_for": "fault-tolerant or batch workloads",
+                "notes": "Up to 70% cheaper but may terminate anytime"
+            },
+            "reserved": {
+                "cost_per_hour": 0.07,
+                "recommended_for": "steady workloads (>70% utilization)",
+                "notes": "Requires 1\u20133 year commitment"
+            }
+        },
+        "S3": {
+            "standard": {
+                "cost_per_gb": 0.023,
+                "recommended_for": "frequently accessed data",
+                "notes": "Default S3 storage class"
+            },
+            "glacier": {
+                "cost_per_gb": 0.004,
+                "recommended_for": "archival data",
+                "notes": "Low cost; high retrieval time"
+            }
+        }
+    },
+    "azure": {
+        "VM": {
+            "payg": {
+                "cost_per_hour": 0.08,
+                "recommended_for": "short-term workloads",
+                "notes": "Pay-as-you-go pricing"
+            },
+            "reserved": {
+                "cost_per_hour": 0.06,
+                "recommended_for": "steady workloads",
+                "notes": "Save up to 30% with 1-year commitment"
+            }
+        },
+        "Blob": {
+            "hot": {
+                "cost_per_gb": 0.0184,
+                "recommended_for": "frequently accessed data",
+                "notes": "Faster access; higher cost"
+            },
+            "cool": {
+                "cost_per_gb": 0.01,
+                "recommended_for": "infrequently accessed data",
+                "notes": "Lower cost; slower access"
+            }
+        }
+    },
+    "alternatives": {
+        "EC2": {
+            "recommendation": "Switch to Spot for 50% savings if utilization < 30%",
+            "estimated_savings_percent": 50
+        },
+        "S3": {
+            "recommendation": "Archive to Glacier if access < 1/month",
+            "estimated_savings_percent": 80
+        },
+        "VM": {
+            "recommendation": "Reserve instances for steady workloads > 70% utilization",
+            "estimated_savings_percent": 25
+        },
+        "Blob": {
+            "recommendation": "Move cold data to Cool tier",
+            "estimated_savings_percent": 45
+        }
+    }
+}
